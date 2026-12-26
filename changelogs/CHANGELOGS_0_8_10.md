@@ -8,4 +8,4 @@ Release date: 2026-12-26
 - `WEB_ORIGIN` accepts several addresses separated by commas.
 
 ## Fixed
-- No fixes in this release.
+- Updated tooling and server dependencies with known security alerts (`cross-spawn`, `effect`, `mysql2`, `semver`).

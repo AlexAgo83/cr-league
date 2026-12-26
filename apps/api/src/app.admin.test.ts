@@ -339,6 +339,16 @@ describe("api app profile and admin", () => {
     expect(response.headers["access-control-allow-origin"]).toBeUndefined();
   });
 
+  it("accepts each web origin of a comma-separated list and no other", async () => {
+    const app = await createTestApp(createMemoryDb(), undefined, [], "https://one.example, https://two.example");
+    const allowed = async (origin: string) =>
+      (await app.inject({ method: "GET", url: "/health", headers: { origin } })).headers["access-control-allow-origin"];
+
+    expect(await allowed("https://one.example")).toBe("https://one.example");
+    expect(await allowed("https://two.example")).toBe("https://two.example");
+    expect(await allowed("https://three.example")).toBeUndefined();
+    await app.close();
+  });
 
   it("does not expose admin eligibility from a bare profile id", async () => {
     const db = createMemoryDb();

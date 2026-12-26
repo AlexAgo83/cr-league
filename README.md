@@ -278,7 +278,7 @@ The Blueprint creates:
 Runtime values stay in Render:
 
 ```text
-WEB_ORIGIN=https://cr-league.onrender.com
+WEB_ORIGIN=https://cr-league.onrender.com,https://crleague.stellarok.com
 VITE_API_BASE_URL=https://cr-league-api.onrender.com
 DATABASE_URL=postgresql://.../alex_db_mnb8?schema=cr_league
 ```

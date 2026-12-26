@@ -20,8 +20,8 @@ export async function buildApp(config: ApiConfig, dependencies: AppDependencies 
     logger: dependencies.logger ?? true
   });
 
-  const webOrigins = new Set([config.webOrigin]);
-  if (isLocalOrigin(config.webOrigin)) {
+  const webOrigins = new Set(config.webOrigin.split(",").map((origin) => origin.trim()).filter(Boolean));
+  if ([...webOrigins].some(isLocalOrigin)) {
     webOrigins.add("http://localhost:4873");
     webOrigins.add("http://127.0.0.1:4873");
   }

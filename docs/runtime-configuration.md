@@ -7,7 +7,7 @@ CR League runtime secrets live in Render, not in the repository.
 Required production variables:
 
 - `DATABASE_URL`
-- `WEB_ORIGIN`
+- `WEB_ORIGIN` (one origin, or several separated by commas)
 - `VITE_API_BASE_URL`
 - `ADMIN_EMAILS`
 - `ADMIN_TOKEN`

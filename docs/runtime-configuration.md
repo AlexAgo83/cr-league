@@ -9,6 +9,7 @@ Required production variables:
 - `DATABASE_URL`
 - `WEB_ORIGIN` (one origin, or several separated by commas)
 - `VITE_API_BASE_URL`
+- `VITE_CARTO_KEY`, on the web service: the CARTO map key. It ends up in the public page, so limit it to the game's addresses in the CARTO dashboard. Without it the map tiles read "API KEY REQUIRED".
 - `ADMIN_EMAILS`
 - `ADMIN_TOKEN`
 

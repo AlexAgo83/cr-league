@@ -468,7 +468,7 @@ function CircuitMapInner({
       <rect className="circuit-map-tile-placeholder" x={tile.left} y={tile.top} width={TILE_SIZE} height={TILE_SIZE} />
       <image
         className="circuit-map-tile"
-        href={`https://basemaps.cartocdn.com/dark_nolabels/${zoom}/${tile.x}/${tile.y}.png`}
+        href={`https://basemaps.cartocdn.com/dark_nolabels/${zoom}/${tile.x}/${tile.y}.png?key=${import.meta.env.VITE_CARTO_KEY ?? ""}`}
         x={tile.left}
         y={tile.top}
         width={TILE_SIZE}

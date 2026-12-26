@@ -21,6 +21,14 @@ describe("CircuitMap rendering", () => {
     expect((content?.querySelector(".circuit-route-layer") as SVGElement | null)?.style.getPropertyValue("--route-asphalt-width")).not.toBe("");
   });
 
+  it("asks for tiles with the map key", () => {
+    vi.stubEnv("VITE_CARTO_KEY", "test-key");
+    const { container } = renderWithT(<CircuitMap circuit={withRoute(CITY_CIRCUITS[0]!)} />);
+    vi.unstubAllEnvs();
+
+    expect(container.querySelector(".circuit-map-tile")?.getAttribute("href")).toMatch(/\.png\?key=test-key$/);
+  });
+
   it("keeps replay focus mode in the native tile coordinate space", () => {
     const car: MapCar = { id: "player", label: "P", player: true, delay: 0, duration: 10, progress: 0 };
     const { container } = renderWithT(<CircuitMap circuit={withRoute(CITY_CIRCUITS[0]!)} cars={[car]} camera={{ enabled: true, car }} />);

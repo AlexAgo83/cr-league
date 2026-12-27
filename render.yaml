@@ -3,10 +3,11 @@ services:
     name: cr-league-api
     runtime: node
     region: frankfurt
-    plan: starter
+    # The Blueprint sync applies this plan again each time this file changes: a paid value here starts billing.
+    plan: free
     buildCommand: npm ci && npm run db:generate && npm run build -w @cr-league/shared && npm run build -w @cr-league/api
-    preDeployCommand: npm run db:deploy
-    startCommand: npm run start -w @cr-league/api
+    # Free services have no pre-deploy command, so the migrations run at start (nothing to do when up to date).
+    startCommand: npm run db:deploy && npm run start -w @cr-league/api
     autoDeployTrigger: off
     healthCheckPath: /health
     envVars:
